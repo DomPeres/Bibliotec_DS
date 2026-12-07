@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabeca('Leitores')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+
+<h1>Leitores cadastrados</h1>
+
+<a class="botao" th:href="@{/leitores/novo}">Novo leitor</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>Matrícula</th>
+        <th>E-mail</th>
+        <th>Tipo</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="leitor : ${leitores}">
+        <td th:text="${leitor.nome}"></td>
+        <td th:text="${leitor.matricula}"></td>
+        <td th:text="${leitor.email}"></td>
+        <td th:text="${leitor.tipo.rotulo}"></td>
+        <td>
+            <a th:href="@{/leitores/{id}/editar(id=${leitor.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/leitores/{id}/excluir(id=${leitor.id})}"
+                  method="post"
+                  style="display: inline;"
+                  onsubmit="return confirm('Deseja realmente excluir este leitor?');">
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(leitores)}">
+        <td colspan="5">Nenhum leitor cadastrado.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

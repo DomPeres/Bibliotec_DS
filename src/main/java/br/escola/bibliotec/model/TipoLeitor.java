@@ -2,6 +2,7 @@
 package br.escola.bibliotec.model;
 
 public enum TipoLeitor {
+
     ALUNO("Aluno"),
     PROFESSOR("Professor");
 

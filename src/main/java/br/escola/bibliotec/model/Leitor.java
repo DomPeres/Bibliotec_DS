@@ -35,38 +35,6 @@ public class Leitor {
     @NotNull(message = "Escolha o tipo do leitor")
     private TipoLeitor tipo;
 
-    public TipoLeitor getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoLeitor tipo) {
-        this.tipo = tipo;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public Long getId() {
         return id;
     }
@@ -75,4 +43,35 @@ public class Leitor {
         this.id = id;
     }
 
+    public @NotBlank(message = "O nome é obrigatório") @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres") String getNome() {
+        return nome;
+    }
+
+    public void setNome(@NotBlank(message = "O nome é obrigatório") @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres") String nome) {
+        this.nome = nome;
+    }
+
+    public @NotBlank(message = "A matrícula é obrigatória") @Size(max = 20, message = "A matrícula deve ter no máximo 20 caracteres") String getMatricula() {
+        return matricula;
+    }
+
+    public void setMatricula(@NotBlank(message = "A matrícula é obrigatória") @Size(max = 20, message = "A matrícula deve ter no máximo 20 caracteres") String matricula) {
+        this.matricula = matricula;
+    }
+
+    public @Email(message = "Informe um e-mail válido") @Size(max = 100, message = "O e-mail deve ter no máximo 100 caracteres") String getEmail() {
+        return email;
+    }
+
+    public void setEmail(@Email(message = "Informe um e-mail válido") @Size(max = 100, message = "O e-mail deve ter no máximo 100 caracteres") String email) {
+        this.email = email;
+    }
+
+    public @NotNull(message = "Escolha o tipo do leitor") TipoLeitor getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(@NotNull(message = "Escolha o tipo do leitor") TipoLeitor tipo) {
+        this.tipo = tipo;
+    }
 }
