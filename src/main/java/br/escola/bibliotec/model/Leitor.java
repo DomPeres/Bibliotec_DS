@@ -35,45 +35,44 @@ public class Leitor {
     @NotNull(message = "Escolha o tipo do leitor")
     private TipoLeitor tipo;
 
-}
+    public TipoLeitor getTipo() {
+        return tipo;
+    }
 
+    public void setTipo(TipoLeitor tipo) {
+        this.tipo = tipo;
+    }
 
-public Long getId() {
-    return id;
-}
+    public String getEmail() {
+        return email;
+    }
 
-public void setId(Long id) {
-    this.id = id;
-}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-public String getNome() {
-    return nome;
-}
+    public String getMatricula() {
+        return matricula;
+    }
 
-public void setNome(String nome) {
-    this.nome = nome;
-}
+    public void setMatricula(String matricula) {
+        this.matricula = matricula;
+    }
 
-public String getMatricula() {
-    return matricula;
-}
+    public String getNome() {
+        return nome;
+    }
 
-public void setMatricula(String matricula) {
-    this.matricula = matricula;
-}
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
 
-public String getEmail() {
-    return email;
-}
+    public Long getId() {
+        return id;
+    }
 
-public void setEmail(String email) {
-    this.email = email;
-}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-public TipoLeitor getTipo() {
-    return tipo;
-}
-
-public void setTipo(TipoLeitor tipo) {
-    this.tipo = tipo;
 }
