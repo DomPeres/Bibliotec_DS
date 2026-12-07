@@ -1,0 +1,14 @@
+ .../bibliotec/controller/web/LeitorController.java | 73 [32m++++++++++++++++++++++[m
+ .../java/br/escola/bibliotec/model/Leitor.java     | 37 [32m++++++[m[31m-----[m
+ .../java/br/escola/bibliotec/model/TipoLeitor.java |  1 [32m+[m
+ .../bibliotec/repository/LeitorRepository.java     |  5 [32m+[m[31m-[m
+ .../br/escola/bibliotec/service/LeitorService.java | 59 [32m+++++++++++++++++[m
+ src/main/resources/static/css/categorias.css       |  2 [32m+[m[31m-[m
+ src/main/resources/templates/categorias/form.html  |  2 [32m+[m[31m-[m
+ src/main/resources/templates/fragments/layout.html | 27 [32m++++++++[m
+ src/main/resources/templates/index.html            |  2 [32m+[m[31m-[m
+ src/main/resources/templates/leitores/form.html    | 58 [32m+++++++++++++++++[m
+ src/main/resources/templates/leitores/lista.html   | 51 [32m+++++++++++++++[m
+ src/main/resources/templates/livros/form.html      |  2 [32m+[m[31m-[m
+ src/main/resources/templates/livros/lista.html     |  2 [32m+[m[31m-[m
+ 13 files changed, 295 insertions(+), 26 deletions(-)
