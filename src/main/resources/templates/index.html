@@ -1,11 +1,142 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>BiblioTec</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioTec | Início</title>
+
+    <link rel="stylesheet" th:href="@{/css/categorias.css}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .inicio {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 25px;
+        }
+
+        .cabecalho {
+            margin-bottom: 45px;
+        }
+
+        .cabecalho h1 {
+            font-size: 38px;
+            border: none;
+            margin-bottom: 12px;
+        }
+
+        .cabecalho p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .destaque {
+            color: var(--blue);
+        }
+
+        .secao-titulo {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 20px;
+        }
+
+        .navegacao {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: block;
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            background: var(--card-hover);
+            border-color: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            color: var(--text);
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .rodape {
+            margin-top: 55px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .inicio {
+                padding: 30px 18px;
+            }
+
+            .cabecalho h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<h1>Bem-vindo ao BiblioTec!</h1>
-<p>Sistema de empréstimos da biblioteca escolar em construção.</p>
+
+<main class="inicio">
+
+    <header class="cabecalho">
+        <h1>TESTE - NOVA TELA BIBLIOTEC</h1>
+        <p>Bem-vindo ao sistema de gerenciamento da biblioteca escolar.</p>
+    </header>
+
+    <section>
+        <h2 class="secao-titulo">Navegação</h2>
+
+        <div class="navegacao">
+
+            <a th:href="@{/livros}" class="card">
+                <h3>Livros</h3>
+                <p>Consulte, cadastre e gerencie os livros da biblioteca.</p>
+            </a>
+
+            <a th:href="@{/categorias}" class="card">
+                <h3>Categorias</h3>
+                <p>Organize os livros por categorias.</p>
+            </a>
+
+            <a th:href="@{/emprestimos}" class="card">
+                <h3>Empréstimos</h3>
+                <p>Consulte empréstimos e registre devoluções.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <footer class="rodape">
+        BiblioTec — Sistema de gerenciamento de biblioteca escolar
+    </footer>
+
+</main>
+
 </body>
 </html>
