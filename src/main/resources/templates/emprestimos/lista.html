@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos | BiblioTec</title>
+    <link rel="stylesheet" th:href="@{/css/categorias.css}">
+</head>
+<body>
+
+<h1>Empréstimos da biblioteca</h1>
+
+<p class="barra">
+    <a class="botao botao-secundario" th:href="@{/}">
+        ← Voltar ao início
+    </a>
+
+    <a class="botao" th:href="@{/emprestimos/novo}">
+        Novo empréstimo
+    </a>
+</p>
+
+<p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">
+    Mensagem
+</p>
+
+<p class="mensagem mensagem-erro" th:if="${erro}" th:text="${erro}">
+    Erro
+</p>
+
+<p class="vazio" th:if="${#lists.isEmpty(emprestimos)}">
+    Nenhum empréstimo cadastrado.
+</p>
+
+<table>
+    <caption>Empréstimos registrados no BiblioTec</caption>
+
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Livro</th>
+        <th scope="col">Leitor</th>
+        <th scope="col">Data do empréstimo</th>
+        <th scope="col">Devolução prevista</th>
+        <th scope="col">Status</th>
+        <th scope="col">Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="emprestimo : ${emprestimos}">
+        <td th:text="${emprestimo.id}">1</td>
+        <td th:text="${emprestimo.livro.titulo}">Livro</td>
+        <td th:text="${emprestimo.leitor.nome}">Leitor</td>
+        <td th:text="${emprestimo.dataEmprestimo}">2026-12-08</td>
+        <td th:text="${emprestimo.dataPrevistaDevolucao}">2026-12-15</td>
+        <td th:text="${emprestimo.status.rotulo}">Ativo</td>
+
+        <td class="acoes">
+            <form th:if="${emprestimo.status.name() == 'ATIVO'}"
+                  method="post"
+                  th:action="@{/emprestimos/{id}/devolver(id=${emprestimo.id})}">
+
+                <button type="submit"
+                        class="botao botao-pequeno">
+                    Devolver
+                </button>
+            </form>
+
+            <span th:if="${emprestimo.status.name() == 'DEVOLVIDO'}">
+                Finalizado
+            </span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

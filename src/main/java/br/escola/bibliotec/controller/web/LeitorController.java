@@ -1,4 +1,3 @@
-
 package br.escola.bibliotec.controller.web;
 
 import br.escola.bibliotec.model.Leitor;
@@ -35,14 +34,18 @@ public class LeitorController {
     }
 
     @PostMapping
-    public String salvar(@Valid @ModelAttribute("leitor") Leitor leitor,
-                         BindingResult resultado,
-                         Model model,
-                         RedirectAttributes redirectAttributes) {
+    public String salvar(
+            @Valid @ModelAttribute("leitor") Leitor leitor,
+            BindingResult resultado,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
         if (leitorService.matriculaJaExiste(leitor)) {
-            resultado.rejectValue("matricula", "duplicada",
-                    "Já existe um leitor com esta matrícula");
+            resultado.rejectValue(
+                    "matricula",
+                    "matricula.duplicada",
+                    "Já existe um leitor com esta matrícula."
+            );
         }
 
         if (resultado.hasErrors()) {
@@ -50,24 +53,43 @@ public class LeitorController {
             return "leitores/form";
         }
 
+        String mensagem = leitor.getId() == null
+                ? "Leitor cadastrado com sucesso!"
+                : "Leitor atualizado com sucesso!";
+
         leitorService.salvar(leitor);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem", "Leitor salvo com sucesso!");
+        redirectAttributes.addFlashAttribute("mensagem", mensagem);
 
         return "redirect:/leitores";
     }
+
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model) {
-        Leitor leitor = leitorService.buscarPorId(id).orElseThrow();
-        model.addAttribute("leitor", leitor);
+        var leitor = leitorService.buscarPorId(id);
+
+        if (leitor.isEmpty()) {
+            return "redirect:/leitores";
+        }
+
+        model.addAttribute("leitor", leitor.get());
         model.addAttribute("tipos", TipoLeitor.values());
+
         return "leitores/form";
     }
 
     @PostMapping("/{id}/excluir")
-    public String excluir(@PathVariable Long id) {
+    public String excluir(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
         leitorService.excluir(id);
+
+        redirectAttributes.addFlashAttribute(
+                "mensagem",
+                "Leitor excluído com sucesso!"
+        );
+
         return "redirect:/leitores";
     }
 }

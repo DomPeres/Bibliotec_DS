@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo empréstimo | BiblioTec</title>
+
+    <link rel="stylesheet" th:href="@{/css/categorias.css}">
+</head>
+
+<body>
+
+<h1>Novo empréstimo</h1>
+
+<form class="formulario" method="post" th:action="@{/emprestimos}">
+
+    <label for="livroId">Livro</label>
+
+    <select id="livroId" name="livroId" required>
+        <option value="">Selecione um livro</option>
+
+        <option th:each="livro : ${livros}"
+                th:value="${livro.id}"
+                th:text="|${livro.titulo} - Disponíveis: ${livro.quantidadeDisponivel}|">
+            Livro de exemplo
+        </option>
+    </select>
+
+    <label for="leitorId">Leitor</label>
+
+    <select id="leitorId" name="leitorId" required>
+        <option value="">Selecione um leitor</option>
+
+        <option th:each="leitor : ${leitores}"
+                th:value="${leitor.id}"
+                th:text="|${leitor.nome} - Matrícula: ${leitor.matricula}|">
+            Leitor de exemplo
+        </option>
+    </select>
+
+    <div class="acoes">
+        <button type="submit" class="botao">
+            Realizar empréstimo
+        </button>
+
+        <a class="botao botao-secundario"
+           th:href="@{/emprestimos}">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+
+</body>
+</html>

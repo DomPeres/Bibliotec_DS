@@ -18,7 +18,7 @@ public class LeitorService {
     }
 
     public List<Leitor> listarTodos() {
-        return leitorRepository.findAllByOrderByNomeAsc();
+        return leitorRepository.findAll();
     }
 
     public Optional<Leitor> buscarPorId(Long id) {
@@ -26,13 +26,8 @@ public class LeitorService {
     }
 
     public void salvar(Leitor leitor) {
-        if (leitor.getNome() != null) {
-            leitor.setNome(leitor.getNome().trim());
-        }
-
-        if (leitor.getMatricula() != null) {
-            leitor.setMatricula(leitor.getMatricula().trim());
-        }
+        leitor.setNome(leitor.getNome().trim());
+        leitor.setMatricula(leitor.getMatricula().trim());
 
         if (leitor.getEmail() != null) {
             leitor.setEmail(leitor.getEmail().trim());
@@ -46,14 +41,9 @@ public class LeitorService {
     }
 
     public boolean matriculaJaExiste(Leitor leitor) {
-        String matricula = leitor.getMatricula();
-
-        if (matricula == null || matricula.isBlank()) {
-            return false;
-        }
-
-        return leitorRepository.findByMatricula(matricula.trim())
-                .filter(existente -> !existente.getId().equals(leitor.getId()))
+        return leitorRepository.findByMatricula(leitor.getMatricula())
+                .filter(existente ->
+                        !existente.getId().equals(leitor.getId()))
                 .isPresent();
     }
 }

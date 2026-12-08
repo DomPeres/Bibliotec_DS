@@ -105,7 +105,7 @@
 <main class="inicio">
 
     <header class="cabecalho">
-        <h1>TESTE - NOVA TELA BIBLIOTEC</h1>
+        <h1><span class="destaque">Biblio</span>Tec</h1>
         <p>Bem-vindo ao sistema de gerenciamento da biblioteca escolar.</p>
     </header>
 
@@ -122,6 +122,11 @@
             <a th:href="@{/categorias}" class="card">
                 <h3>Categorias</h3>
                 <p>Organize os livros por categorias.</p>
+            </a>
+
+            <a th:href="@{/leitores}" class="card">
+                <h3>Leitores</h3>
+                <p>Cadastre, consulte e gerencie os leitores da biblioteca.</p>
             </a>
 
             <a th:href="@{/emprestimos}" class="card">
